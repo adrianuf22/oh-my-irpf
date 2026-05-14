@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Workspace {
+  id         String   @id @default("default")
+  txCsv      String   @default("")
+  splitCsv   String   @default("")
+  eventsCsv  String   @default("")
+  balanceCsv String   @default("")
+  updatedAt  DateTime @updatedAt
+}
+
+model ManualPrice {
+  id    String @id
+  price Float
+}
+
+model IncorporationMapping {
+  targetTicker String @id
+  sourceTicker String
+}
+
+model CompanyName {
+  ticker        String @id
+  name          String
+  controllerUrl String?
+}
+
+model AssetChecklist {
+  ticker               String
+  year                 Int
+  rendimentosIsentos   Boolean @default(false)
+  rendimentosExclusivos Boolean @default(false)
+  bensEDireitos        Boolean @default(false)
+
+  @@id([ticker, year])
+}

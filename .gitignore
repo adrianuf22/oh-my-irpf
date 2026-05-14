@@ -39,3 +39,20 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/src/generated/prisma
+
+# database
+*.db
+
+# data
+data/
+workspace_data.txt
+
+# scripts and temp
+count_sapr4.js
+full_sapr4.js
+parse_sapr4.js
+test_calc.js
+test-calc.ts
+plan.md

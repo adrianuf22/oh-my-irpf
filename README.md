@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# B3 Tax Calculator (IRPF)
+
+A local, client-side first application to calculate Brazilian Income Tax (IRPF) for stock market (B3) swing trades. 
+
+This engine is designed to parse B3 export files, calculate accurate running Average Prices (Preço Médio), automatically account for corporate events like splits, reverse splits, and fraction auctions, and generate monthly tax reports.
+
+## Features
+- **Local Persistence:** Uses SQLite and Prisma to securely save your uploaded CSVs and manual adjustments directly on your machine.
+- **Corporate Event Automation:** Zero-balances incorporated stocks (e.g. `SULA11` -> `RDOR3`) and tracks fractional leftovers.
+- **Excel Export:** Instantly download your Monthly Taxes, Current Portfolio (Bens e Direitos), and detailed Sales Breakdown into formatted `xlsx` files.
 
 ## Getting Started
 
-First, run the development server:
+Because this project relies on a local SQLite database for persistence, you must initialize the database before running the development server for the first time or after pulling new schema updates.
 
+### 1. Initial Setup
+Run the setup script. This will generate the Prisma client and push the schema to create your local `dev.db` database.
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run setup
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Run the Development Server
+Once the database is ready, you can start the Next.js server:
+```bash
+npm run dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open [http://localhost:3000](http://localhost:3000) with your browser to use the calculator.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Documentation
+For a full breakdown of the architecture, CSV formats, and calculation logic, please see the [Technical Specification](./spec/specification.md) and the [Project Constitution](./spec/constitution.md) in the `spec/` folder.
