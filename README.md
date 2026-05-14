@@ -27,5 +27,18 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to use the calculator.
 
+## Migrating Your Database to a New Server
+
+Because this project uses SQLite, migrating your data to a new server is as simple as copying a single file.
+
+1. Locate the `dev.db` file in the root directory of your current installation.
+2. Transfer this `dev.db` file to the root directory of your new server's installation.
+3. Once the file is in place, run the setup script on the new server:
+   ```bash
+   npm run setup
+   ```
+   *Note: Running `npm run setup` will apply any pending database migrations if the new server is running a newer version of the code, while safely preserving your existing data.*
+4. Start the application with `npm run dev` or `docker compose up`.
+
 ## Documentation
 For a full breakdown of the architecture, CSV formats, and calculation logic, please see the [Technical Specification](./spec/specification.md) and the [Project Constitution](./spec/constitution.md) in the `spec/` folder.

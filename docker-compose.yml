@@ -1,0 +1,25 @@
+services:
+  app:
+    image: node:20
+    container_name: irpf-app
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+      - next_cache:/app/.next
+    working_dir: /app
+    environment:
+      - NODE_ENV=development
+    # We use sh -c to chain the commands:
+    # 1. Install dependencies
+    # 2. Run the setup script (prisma generate & migrate)
+    # 3. Start the Next.js development server
+    command: >
+      sh -c "npm install && 
+             npm run setup && 
+             npm run dev"
+
+volumes:
+  node_modules:
+  next_cache:
